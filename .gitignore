@@ -1,0 +1,44 @@
+# Byte-compiled / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Windows / macOS / Linux metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE / editor files
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# LaTeX build artifacts (keep Handwritten_Digit_Recognition_Report.pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.idx
+*.ilg
+*.ind
+*.nav
+*.snm
+*.vrb
+
+# Raw/split datasets & Docker image archives (if ever placed in the folder)
+Raw/
+Splits/
+*.tar
+*.tar.gz
