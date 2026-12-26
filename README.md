@@ -1,18 +1,25 @@
-# Handwritten Digit Recognition (0–9)
-
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow%2FKeras-Transfer%20Learning-FF6F00?logo=tensorflow&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20UI-FF4B4B?logo=streamlit&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-digit--recognizer-2496ED?logo=docker&logoColor=white)
+# 🔢 Handwritten Digit Recognition (0–9)
 
 An end-to-end handwritten digit classifier (**0–9**) trained on **264 custom phone-captured paper crops** rather than clean MNIST scans. Compares a scratch CNN baseline (**v1**) against a frozen **MobileNetV2** transfer-learning model (**v2**), and ships with a Colab test notebook, a **Streamlit** UI, a **Docker** setup, and a full XeLaTeX technical report.
 
 **Author:** Pranav Shankarrao Narwade  
-[GitHub](https://github.com/PranaVNarwade04) · [LinkedIn](https://www.linkedin.com/in/pranav-narwade-788319442) · [Dataset & Models (Google Drive — Viewer)](https://drive.google.com/drive/folders/1lcvKFrFIvizNIF9YVyxPLERz8RKcudME?usp=sharing)
+GitHub · LinkedIn · Dataset & Models (Google Drive — Viewer)
 
 ---
 
-## Highlights & Results
+## 📌 Navigation
+
+- [Highlights & Results](#-highlights--results)
+- [Live Streamlit Checks](#-live-streamlit-checks-docker-on-localhost8501)
+- [Screenshots](#-screenshots)
+- [Dataset Split](#-dataset-split-not-committed-to-git)
+- [Repository Structure](#-repository-structure)
+- [Quickstart](#-quickstart-docker--recommended)
+- [Documentation](#-documentation)
+
+---
+
+## 🚀 Highlights & Results
 
 | Aspect | Model v1 (Scratch CNN) | Model v2 (MobileNetV2) |
 | :--- | :--- | :--- |
@@ -21,7 +28,7 @@ An end-to-end handwritten digit classifier (**0–9**) trained on **264 custom p
 | **Outcome** | ~0.33 val acc (collapsed toward `8`) | **0.975** peak val acc · **1.00** test acc (40 imgs, loss `0.1083`) |
 | **Artifact** | `model_v1.keras` | `model_v2_mobilenetv2.keras` |
 
-### Live Streamlit Checks (Docker on `localhost:8501`)
+### 🧪 Live Streamlit Checks (Docker on `localhost:8501`)
 
 | Image | Predicted | Confidence | Top-3 Runners-Up |
 | :--- | :---: | :---: | :--- |
@@ -29,7 +36,7 @@ An end-to-end handwritten digit classifier (**0–9**) trained on **264 custom p
 | `test2.jpeg` | **6** | 52.49% | `0` (16.29%), `9` (16.02%) |
 | `test3.jpeg` | **5** | 79.47% | `6` (7.26%), `9` (3.22%) |
 
-### Screenshots
+### 📸 Screenshots
 
 | Digit 1 | Digit 6 | Digit 5 |
 | :---: | :---: | :---: |
@@ -37,7 +44,7 @@ An end-to-end handwritten digit classifier (**0–9**) trained on **264 custom p
 
 ---
 
-## Dataset Split (Not Committed to Git)
+## 📊 Dataset Split (Not Committed to Git)
 
 Hosted publicly in Google Drive (Viewer access) to keep the repository lightweight:
 
@@ -46,7 +53,7 @@ Hosted publicly in Google Drive (Viewer access) to keep the repository lightweig
 
 ---
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 handwritten-digit-recognition-mobilenetv2/
@@ -65,3 +72,33 @@ handwritten-digit-recognition-mobilenetv2/
 ├── model_v2_mobilenetv2.keras
 ├── requirements.txt
 └── test_your_digit.ipynb
+```
+
+---
+
+## 🐳 Quickstart (Docker — Recommended)
+
+**1.** Start Docker Desktop.
+
+**2.** Clone the repository and open a terminal in the repo folder:
+
+```bash
+git clone https://github.com/PranaVNarwade04/handwritten-digit-recognition-mobilenetv2.git
+cd handwritten-digit-recognition-mobilenetv2
+```
+
+**3.** Build and run the container:
+
+```bash
+docker build -t digit-recognizer .
+docker run --rm -p 8501:8501 digit-recognizer
+```
+
+**4.** Open [http://localhost:8501](http://localhost:8501) and upload a cropped single-digit image.
+
+---
+
+## 📚 Documentation
+
+- **Full methodology, TikZ data-flow/workflow diagrams, architecture notes, and troubleshooting:** [Handwritten_Digit_Recognition_Report.pdf](Handwritten_Digit_Recognition_Report.pdf)
+- **Interactive Colab upload check:** [test_your_digit.ipynb](test_your_digit.ipynb)
